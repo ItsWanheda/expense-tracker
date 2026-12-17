@@ -7,3 +7,12 @@ venv/
 *.db
 expenses.csv
 expenses.png
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
