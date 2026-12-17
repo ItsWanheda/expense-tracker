@@ -1,6 +1,7 @@
 """SQLite connection management, schema creation, and safe migrations."""
 from __future__ import annotations
 
+import os
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
@@ -10,8 +11,15 @@ DEFAULT_DB_PATH = Path.home() / ".expense_tracker" / "expenses.db"
 
 
 def get_db_path() -> Path:
-    DEFAULT_DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    return DEFAULT_DB_PATH
+    """Return the configured database path or the standard desktop path.
+
+    Android sets EXPENSE_TRACKER_DB_PATH to the app-private files directory.
+    Desktop and CLI installations retain the historical default location.
+    """
+    configured_path = os.environ.get("EXPENSE_TRACKER_DB_PATH", "").strip()
+    db_path = Path(configured_path).expanduser() if configured_path else DEFAULT_DB_PATH
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    return db_path
 
 
 @contextmanager
