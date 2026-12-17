@@ -6,7 +6,7 @@ import csv
 import io
 from datetime import date as date_cls
 
-from flask import Flask, Response, jsonify, render_template, request
+from flask import Flask, Response, jsonify, redirect, render_template, request
 
 from .database import initialize_database
 from .analytics import generate_advanced_analytics
@@ -76,8 +76,34 @@ def create_app() -> Flask:
     # FRONTEND
     # ========================================================================
 
+    @app.before_request
+    def protect_mobile_api():
+        """Require the app-private cookie for API access in the Android shell."""
+        token = app.config.get("MOBILE_ACCESS_TOKEN")
+        if token and request.path.startswith("/api/"):
+            if request.cookies.get("expense_tracker_mobile") != token:
+                return jsonify({"error": "Unauthorized"}), 401
+        return None
+
     @app.route("/")
     def index():
+        token = app.config.get("MOBILE_ACCESS_TOKEN")
+        if token:
+            # The native shell supplies this one-time bootstrap token. Convert it
+            # to an HttpOnly, same-site cookie and remove it from the visible URL.
+            if request.args.get("mobile_token") == token:
+                response = redirect("/", code=303)
+                response.set_cookie(
+                    "expense_tracker_mobile",
+                    token,
+                    httponly=True,
+                    samesite="Strict",
+                    secure=False,
+                    path="/",
+                )
+                return response
+            if request.cookies.get("expense_tracker_mobile") != token:
+                return jsonify({"error": "Unauthorized"}), 401
         return render_template("index.html")
 
     # ========================================================================
