@@ -827,6 +827,48 @@ For development machines, prefer `.venv`.
 
 ---
 
+## 📱 Android Mobile App
+
+Expense Tracker includes a native Android application which runs the **existing dashboard and Python business logic on the device**. It is not a remote website shortcut and does not require a separate server, account, or cloud database.
+
+### What stays the same
+
+The Android app reuses the original Flask API, SQLite repositories, HTML templates, JavaScript, and CSS directly from `src/expense_tracker`. The familiar dashboard is rendered in an Android WebView, while the Python runtime is embedded in the APK using Chaquopy.
+
+Existing features remain on the same implementation:
+
+- Dashboard, expense creation/editing/deletion, categories, wallets, and currency handling
+- Monthly budgets, recurring expenses, notifications, and tags
+- Reports, heatmaps, Financial Intelligence, and advanced analytics
+- English/Persian localization and right-to-left layout
+- CSV/JSON exports and the existing dashboard interactions
+
+The mobile shell adds native file selection and Download Manager support so exports can be saved using Android's normal download flow. The dashboard uses a purpose-built wallet-and-trend logo in place of the previous money-bag emoji.
+
+### On-device storage and privacy
+
+- The Flask API listens only on `127.0.0.1` inside the Android app process. It is not exposed to the local network.
+- SQLite data is stored in the application's private files directory, not in a shared database or cloud service.
+- Existing desktop database locations and CLI behavior are unchanged.
+- Uninstalling the Android app removes its private application data. Export a backup before uninstalling or moving to another device.
+- The dashboard's existing Chart.js CDN reference and any uncached exchange-rate lookups may require an internet connection.
+
+### Build an APK
+
+Every push to `feat/android-mobile-app`, pull request targeting `main`, or manual run of **Android APK** builds an installable debug APK.
+
+1. Open the repository's **Actions** tab.
+2. Select **Android APK**.
+3. Open the successful workflow run.
+4. Download the `expense-tracker-android-apk` artifact and extract `app-debug.apk`.
+5. Install the APK on an Android device (allow installation from the source used to download it).
+
+The CI artifact is debug-signed for direct testing and sideloading. It is not a Play Store release-signed package.
+
+### Android development
+
+See [android/README.md](android/README.md) for prerequisites, local build commands, architecture details, supported Android versions, and troubleshooting.
+
 # 📖 CLI Usage
 
 ## Quick start — your first 5 minutes
