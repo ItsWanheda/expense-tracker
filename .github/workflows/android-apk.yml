@@ -7,6 +7,9 @@ on:
     paths:
       - "android/**"
       - "src/expense_tracker/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - "requirements.txt"
       - ".github/workflows/android-apk.yml"
   pull_request:
     branches:
@@ -14,6 +17,9 @@ on:
     paths:
       - "android/**"
       - "src/expense_tracker/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - "requirements.txt"
       - ".github/workflows/android-apk.yml"
   workflow_dispatch:
 
