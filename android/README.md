@@ -6,7 +6,7 @@ This Android project packages the **existing** Expense Tracker application rathe
 
 - **Android shell:** Java Activity + Android WebView.
 - **Embedded Python:** Chaquopy runs the original Python package inside the APK.
-- **Local API:** the original Flask app is served on `127.0.0.1:8765`; it is not bound to the LAN or exposed as a remote service.
+- **Local API:** the original Flask app is served on `127.0.0.1:8765`; it is not bound to the LAN or exposed as a remote service. Each launch uses a random bootstrap token and an HttpOnly, same-site cookie to protect API routes from other local clients.
 - **UI:** Flask renders the same HTML template and serves the same JavaScript and CSS from `src/expense_tracker`.
 - **Storage:** the original SQLite repositories use the app-private file `files/expenses.db`.
 - **Charts:** the existing Chart.js dependency is retained.
