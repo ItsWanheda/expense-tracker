@@ -7,6 +7,10 @@ android {
     namespace "com.itswanheda.expensetracker"
     compileSdk 36
 
+    buildFeatures {
+        buildConfig true
+    }
+
     defaultConfig {
         applicationId "com.itswanheda.expensetracker"
         minSdk 24
