@@ -301,9 +301,26 @@ body.theme-dark::before {
 }
 
 .logo {
-  font-size: 22px;
-  filter: drop-shadow(0 2px 4px rgba(99, 102, 241, .5));
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #ec4899 100%);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, .32);
   animation: pulse-soft 3s ease-in-out infinite;
+}
+
+.logo svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 @keyframes pulse-soft {
@@ -2391,5 +2408,89 @@ html[dir="rtl"] .table td {
 
   .language-select {
     min-width: 58px;
+  }
+}
+
+
+/* ============================================================================
+   ANDROID / MOBILE WEBVIEW POLISH
+   - Retains the existing dashboard layout and mobile navigation.
+   - Accounts for dynamic viewport sizing, touch input and system safe areas.
+   ============================================================================ */
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+select,
+input,
+textarea {
+  touch-action: manipulation;
+}
+
+@media (max-width: 768px) {
+  .app,
+  .main {
+    min-height: 100dvh;
+  }
+
+  .sidebar {
+    height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .main {
+    min-width: 0;
+    overflow-x: clip;
+  }
+
+  .topbar {
+    padding-top: max(14px, env(safe-area-inset-top));
+  }
+
+  .view {
+    min-width: 0;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .fab-cluster {
+    bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .modal {
+    max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+  }
+
+  .table-wrap,
+  .heatmap-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-overlay {
+    padding: 10px;
+  }
+
+  .modal {
+    padding: 20px 16px;
+  }
+
+  .notification-panel {
+    max-width: calc(100vw - 24px);
+  }
+
+  .toolbar > input,
+  .toolbar > select {
+    min-height: 42px;
   }
 }
